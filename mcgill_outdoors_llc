@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McGill Outdoors, LLC | Talbot County Whitetail & Relapse Feed Additive</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Oswald for rugged headers & Inter for crisp readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            950: '#0c1711',
+                            900: '#14261c',
+                            800: '#1c3527',
+                            700: '#264735',
+                        },
+                        charcoal: {
+                            950: '#0b0d0c',
+                            900: '#111412',
+                            800: '#191e1b',
+                            700: '#262d29',
+                        },
+                        blaze: {
+                            500: '#d96b27',
+                            600: '#c25a1b',
+                            400: '#eb8342',
+                        },
+                        bone: {
+                            100: '#f4f2ec',
+                            200: '#e5e1d5',
+                            300: '#c7c1b0',
+                            400: '#9c9686',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-charcoal-900 text-bone-100 font-sans antialiased selection:bg-blaze-500 selection:text-white overflow-x-hidden">
+
+    <!-- Subtle Topographic SVG Pattern Definition -->
+    <svg class="hidden" width="0" height="0">
+        <defs>
+            <pattern id="topo-pattern" width="240" height="240" patternUnits="userSpaceOnUse">
+                <path d="M0 40 Q 60 10, 120 40 T 240 40 M0 90 Q 70 50, 140 90 T 240 90 M0 150 Q 50 190, 120 150 T 240 150 M0 205 Q 80 175, 160 205 T 240 205" fill="none" stroke="#f4f2ec" stroke-opacity="0.04" stroke-width="1.2"/>
+                <circle cx="120" cy="120" r="45" fill="none" stroke="#f4f2ec" stroke-opacity="0.03" stroke-width="1"/>
+                <circle cx="120" cy="120" r="22" fill="none" stroke="#f4f2ec" stroke-opacity="0.03" stroke-width="1"/>
+            </pattern>
+        </defs>
+    </svg>
+
+    <!-- Sticky Responsive Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-charcoal-950/95 backdrop-blur-md border-b border-forest-800/80 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Official McGill Outdoors Brand Logo -->
+                <a href="#home" class="flex items-center group" aria-label="McGill Outdoors, LLC - Talbot County, Georgia">
+                    <img
+                        src="https://drive.google.com/file/d/1yzuVnrdmd1rnWNto-hd2h0f8oEtEyeF_/view?usp=sharing"
+                        alt="McGill Outdoors, LLC - Est. 2026 Georgia - Born Outdoors. Built to Last."
+                        onerror="this.onerror=null;this.src='https://placehold.co/240x110/111412/d96b27?text=McGill+Outdoors%2C+LLC';"
+                        class="h-12 md:h-14 w-auto object-contain rounded-md transition-transform duration-200 group-hover:scale-[1.03]"
+                    />
+                    <span class="sr-only">McGill Outdoors, LLC — Talbot County, Georgia</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7">
+                    <a href="#home" class="text-sm font-semibold uppercase tracking-wider text-bone-200 hover:text-blaze-400 transition-colors">Home</a>
+                    <a href="#relapse" class="text-sm font-semibold uppercase tracking-wider text-bone-200 hover:text-blaze-400 transition-colors flex items-center gap-1.5">
+                        Relapse Additive
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold bg-blaze-500 text-white rounded">NEW</span>
+                    </a>
+                    <a href="#talbot-heritage" class="text-sm font-semibold uppercase tracking-wider text-bone-200 hover:text-blaze-400 transition-colors">Talbot County</a>
+                    <a href="#field-reports" class="text-sm font-semibold uppercase tracking-wider text-bone-200 hover:text-blaze-400 transition-colors">Field Reports</a>
+                    <button onclick="openOrderModal('Relapse Feed Additive')" class="px-4 py-2.5 rounded-lg bg-blaze-500 hover:bg-blaze-600 text-white text-sm font-display font-bold uppercase tracking-wider shadow-md transition-all cursor-pointer">
+                        Order / Inquire
+                    </button>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-3 rounded-lg bg-charcoal-800 border border-forest-700 text-bone-100 hover:text-blaze-400 focus:outline-none">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal-950 border-b border-forest-800 px-4 pt-3 pb-6 space-y-2">
+            <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-display uppercase tracking-wider text-bone-100 hover:bg-forest-900">Home</a>
+            <a href="#relapse" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-lg text-base font-display uppercase tracking-wider text-bone-100 hover:bg-forest-900">
+                <span>Relapse Feed Additive</span>
+                <span class="px-2 py-0.5 text-xs font-bold bg-blaze-500 text-white rounded">NEW LAUNCH</span>
+            </a>
+            <a href="#talbot-heritage" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-display uppercase tracking-wider text-bone-100 hover:bg-forest-900">Talbot County Heritage</a>
+            <a href="#field-reports" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-display uppercase tracking-wider text-bone-100 hover:bg-forest-900">Field Reports & Trophy Wall</a>
+            <div class="pt-2">
+                <button onclick="openOrderModal('Relapse Feed Additive')" class="w-full py-3.5 rounded-lg bg-blaze-500 hover:bg-blaze-600 text-white font-display font-bold uppercase tracking-wider text-center shadow-lg">
+                    Order Relapse / Dealer Inquiry
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-forest-950 via-charcoal-900 to-forest-900 border-b border-forest-800">
+        <!-- Topographic Overlay -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100%" height="100%" fill="url(#topo-pattern)"/>
+        </svg>
+        <!-- Radial Ambient Glow -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-blaze-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-charcoal-900 to-transparent pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Featured Product Launch Callout Badge -->
+                    <a href="#relapse" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-forest-800/90 border border-blaze-500/70 shadow-lg hover:border-blaze-400 transition-all group">
+                        <span class="flex h-2.5 w-2.5 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blaze-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-blaze-500"></span>
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-blaze-400">
+                            NEW LAUNCH: <span class="text-bone-100">Relapse Whitetail Feed Additive</span>
+                        </span>
+                        <svg class="w-4 h-4 text-blaze-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+
+                    <!-- Official McGill Outdoors Hexagonal Brand Crest -->
+                    <div class="pt-1">
+                        <h1 class="sr-only">McGill Outdoors, LLC — Born Outdoors. Built to Last.</h1>
+                        <div class="inline-block rounded-2xl bg-charcoal-950/80 border border-blaze-500/35 p-2.5 sm:p-3.5 shadow-2xl shadow-black/70">
+                            <img
+                                src="/images/mcgilloutdoors_logo.PNG"
+                                alt="McGill Outdoors, LLC Official Crest — Est. 2026 Georgia — Born Outdoors. Built to Last."
+                                onerror="this.onerror=null;this.src='https://placehold.co/540x360/111412/d96b27?text=McGill+Outdoors%2C+LLC';"
+                                class="w-full max-w-[360px] sm:max-w-[440px] h-auto object-contain rounded-xl mx-auto"
+                            />
+                        </div>
+                    </div>
+
+                    <p class="font-display text-xl sm:text-2xl uppercase tracking-wide text-blaze-400 font-semibold">
+                        Talbot County Whitetail Tradition. Proven Field Results.
+                    </p>
+
+                    <p class="text-base sm:text-lg text-bone-300 max-w-2xl leading-relaxed">
+                        Rooted in the pine ridges, hardwood bottoms, and Flint River corridor of West-Central Georgia. We build no-nonsense whitetail nutrition and attractants tested on pressured, mature Georgia bucks before they ever carry our name.
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#relapse" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-blaze-500 hover:bg-blaze-600 text-white font-display text-lg font-bold uppercase tracking-wider shadow-xl shadow-blaze-500/20 transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            Explore Relapse
+                        </a>
+                        <a href="https://www.facebook.com/share/1CXKtjNXrf/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-forest-800 hover:bg-forest-700 border border-bone-400/30 text-bone-100 font-display text-lg font-bold uppercase tracking-wider shadow-lg transition-all">
+                            <svg class="w-5 h-5 text-blaze-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                            </svg>
+                            Follow on Facebook
+                        </a>
+                    </div>
+
+                    <!-- Trust & Heritage Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-forest-800/80 max-w-xl">
+                        <div>
+                            <span class="font-display text-2xl sm:text-3xl font-bold text-bone-100 block">100% GA</span>
+                            <span class="text-xs uppercase tracking-wider text-bone-400">Talbot County Born</span>
+                        </div>
+                        <div>
+                            <span class="font-display text-2xl sm:text-3xl font-bold text-blaze-500 block">365-DAY</span>
+                            <span class="text-xs uppercase tracking-wider text-bone-400">Herd Attraction</span>
+                        </div>
+                        <div>
+                            <span class="font-display text-2xl sm:text-3xl font-bold text-bone-100 block">FIELD</span>
+                            <span class="text-xs uppercase tracking-wider text-bone-400">Cam & Harvest Proven</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Custom Rugged Visual Card / Product Silhouette -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl bg-gradient-to-b from-forest-800 to-charcoal-950 border border-forest-700 p-6 sm:p-8 shadow-2xl">
+                        <!-- Corner Rivets Aesthetic -->
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-3 py-1 rounded bg-charcoal-950/80 border border-forest-700 text-xs font-mono uppercase tracking-widest text-bone-300">
+                                EST. TALBOT COUNTY, GA
+                            </span>
+                            <span class="px-3 py-1 rounded bg-blaze-500/20 border border-blaze-500/50 text-xs font-bold uppercase tracking-wider text-blaze-400">
+                                BATCH #01 RELEASE
+                            </span>
+                        </div>
+
+                        <!-- Trail Camera Photo Card: "The Landlord" 10-Point Whitetail Buck -->
+                        <div class="relative rounded-xl bg-charcoal-950 border border-forest-800 overflow-hidden shadow-inner group">
+                            <div class="relative aspect-[16/10] w-full overflow-hidden bg-charcoal-900">
+                                <img
+                                    src="/images/landlord.png"
+                                    alt="The Landlord - Heavy 10-Point Whitetail Buck on Night Trail Camera in Talbot County, Georgia"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/640x400/111412/d96b27?text=The+Landlord+-+Talbot+County+10-Point';"
+                                    class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                                />
+                                <!-- Top Trail-Cam HUD Bar -->
+                                <div class="absolute top-0 inset-x-0 px-3 py-2 bg-gradient-to-b from-black/85 via-black/45 to-transparent flex items-center justify-between text-[10px] sm:text-xs font-mono tracking-wider text-bone-200">
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-blaze-500 animate-pulse"></span>
+                                        IR NIGHT CAM • FEEDER SITE
+                                    </span>
+                                    <span class="text-blaze-400 font-bold">RELAPSE TESTED</span>
+                                </div>
+                                <!-- Bottom Trail-Cam Metadata Overlay -->
+                                <div class="absolute bottom-0 inset-x-0 px-3.5 py-2.5 bg-gradient-to-t from-charcoal-950 via-charcoal-950/80 to-transparent flex items-center justify-between gap-2">
+                                    <span class="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-bone-100 font-semibold">
+                                        TALBOT COUNTY, GA • NIGHT TRAIL CAM • “THE LANDLORD”
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 flex items-center justify-between text-sm text-bone-300">
+                            <span class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-blaze-500"></span>
+                                Mixes directly with corn & protein
+                            </span>
+                            <a href="#calculator" class="text-blaze-400 hover:text-blaze-500 font-semibold underline underline-offset-4">
+                                Mix Calculator &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. PRODUCT SPOTLIGHT: 'RELAPSE' DEER ATTRACTING FEED ADDITIVE -->
+    <section id="relapse" class="py-20 sm:py-28 bg-charcoal-900 border-b border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blaze-500/15 border border-blaze-500/40 text-blaze-400 text-xs font-bold uppercase tracking-widest mb-4">
+                    Flagship Formula • Just Released
+                </div>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-bone-100">
+                    Meet <span class="text-blaze-500">Relapse</span>: The Feed Additive Bucks Can’t Walk Away From
+                </h2>
+                <p class="mt-4 text-bone-300 text-base sm:text-lg leading-relaxed">
+                    Plain shelled corn gets stale, ignored when acorns drop, or raided by non-target pests. <strong class="text-bone-100">Relapse</strong> coats your feed in an irresistible aroma cloud and bio-available mineral blend—conditioning local whitetails to return to your feeder sites like clockwork.
+                </p>
+            </div>
+
+            <!-- 4 Core Benefits Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+                <!-- Benefit 1 -->
+                <div class="rounded-2xl bg-charcoal-800 border border-forest-800 p-6 hover:border-blaze-500/60 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-forest-900 border border-forest-700 flex items-center justify-center text-blaze-500 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase text-bone-100 mb-2">High-Potency Aroma</h3>
+                    <p class="text-sm text-bone-300 leading-relaxed">
+                        Long-range scent dispersion carries on damp Georgia mornings and thermal shifts, pulling cruising bucks off ridge lines straight to your set.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="rounded-2xl bg-charcoal-800 border border-forest-800 p-6 hover:border-blaze-500/60 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-forest-900 border border-forest-700 flex items-center justify-center text-blaze-500 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase text-bone-100 mb-2">Antler & Herd Health</h3>
+                    <p class="text-sm text-bone-300 leading-relaxed">
+                        Fortified with essential trace minerals and digestive enhancers to support spring/summer velvet mass, lactating does, and post-rut recovery.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="rounded-2xl bg-charcoal-800 border border-forest-800 p-6 hover:border-blaze-500/60 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-forest-900 border border-forest-700 flex items-center justify-center text-blaze-500 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase text-bone-100 mb-2">Effortless Mix Ratio</h3>
+                    <p class="text-sm text-bone-300 leading-relaxed">
+                        Clings evenly to whole corn, roasted soybeans, or pelleted protein feeds without clumping up spin-cast or gravity feeder mechanisms.
+                    </p>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="rounded-2xl bg-charcoal-800 border border-forest-800 p-6 hover:border-blaze-500/60 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-forest-900 border border-forest-700 flex items-center justify-center text-blaze-500 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase text-bone-100 mb-2">Year-Round Habit</h3>
+                    <p class="text-sm text-bone-300 leading-relaxed">
+                        Creates a true "relapse" feeding pattern—keeping daylight trail cam inventories active from early velvet through late January gun season.
+                    </p>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE FEED MIX CALCULATOR & ORDER CTA -->
+            <div id="calculator" class="mt-16 rounded-2xl bg-gradient-to-br from-forest-900 to-charcoal-950 border border-forest-700 p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Calculator Controls -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-blaze-400">Interactive Field Tool</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-bone-100 mt-1">
+                                Relapse Feed Mix Calculator
+                            </h3>
+                            <p class="text-sm text-bone-300 mt-1">
+                                Select or enter your feeder capacity or bag weight to calculate your exact Relapse mix ratio and estimated field coverage.
+                            </p>
+                        </div>
+
+                        <!-- Quick Preset Buttons -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-bone-400 mb-2">Quick Feeder / Bag Presets (lbs)</label>
+                            <div class="flex flex-wrap gap-2.5">
+                                <button type="button" onclick="setFeedWeight(50)" class="preset-btn px-4 py-2.5 rounded-lg bg-charcoal-800 hover:bg-blaze-500 border border-forest-700 text-sm font-bold text-bone-100 transition-colors cursor-pointer">50 lbs (1 Bag)</button>
+                                <button type="button" onclick="setFeedWeight(100)" class="preset-btn px-4 py-2.5 rounded-lg bg-blaze-500 border border-blaze-400 text-sm font-bold text-white transition-colors cursor-pointer">100 lbs (2 Bags)</button>
+                                <button type="button" onclick="setFeedWeight(250)" class="preset-btn px-4 py-2.5 rounded-lg bg-charcoal-800 hover:bg-blaze-500 border border-forest-700 text-sm font-bold text-bone-100 transition-colors cursor-pointer">250 lbs (Gravity)</button>
+                                <button type="button" onclick="setFeedWeight(500)" class="preset-btn px-4 py-2.5 rounded-lg bg-charcoal-800 hover:bg-blaze-500 border border-forest-700 text-sm font-bold text-bone-100 transition-colors cursor-pointer">500 lbs (Drum)</button>
+                            </div>
+                        </div>
+
+                        <!-- Range Slider & Custom Number Input -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center bg-charcoal-950/70 p-4 rounded-xl border border-forest-800">
+                            <div class="sm:col-span-2">
+                                <div class="flex justify-between text-xs font-semibold uppercase text-bone-400 mb-2">
+                                    <span>Base Feed Weight</span>
+                                    <span class="text-blaze-400">10 lbs – 1,000 lbs</span>
+                                </div>
+                                <input id="feed-slider" type="range" min="10" max="1000" step="10" value="100" oninput="updateCalculator(this.value)" class="w-full h-2 bg-forest-800 rounded-lg appearance-none cursor-pointer accent-blaze-500">
+                            </div>
+                            <div>
+                                <label for="feed-input" class="block text-xs font-semibold uppercase text-bone-400 mb-1">Pounds (lbs)</label>
+                                <input id="feed-input" type="number" min="1" max="5000" value="100" oninput="updateCalculator(this.value)" class="w-full px-3 py-2.5 rounded-lg bg-charcoal-800 border border-forest-700 text-bone-100 font-display text-xl font-bold focus:outline-none focus:border-blaze-500">
+                            </div>
+                        </div>
+
+                        <!-- Mix Potency Mode Toggle -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-bone-400">Application Rate:</span>
+                            <button type="button" id="rate-standard" onclick="setPotencyRate('standard')" class="px-3.5 py-2 rounded-lg bg-forest-700 border border-blaze-500 text-xs font-bold uppercase tracking-wider text-bone-100 cursor-pointer">
+                                Maintenance (1 lb per 50 lbs)
+                            </button>
+                            <button type="button" id="rate-heavy" onclick="setPotencyRate('heavy')" class="px-3.5 py-2 rounded-lg bg-charcoal-800 border border-forest-700 text-xs font-bold uppercase tracking-wider text-bone-300 hover:border-blaze-500 cursor-pointer">
+                                Hot Site / Pre-Rut (1.5 lbs per 50 lbs)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Calculated Output Card -->
+                    <div class="lg:col-span-5 rounded-xl bg-charcoal-950 border border-blaze-500/50 p-6 sm:p-7 space-y-5 shadow-inner">
+                        <div class="flex items-center justify-between border-b border-forest-800 pb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-bone-400">Recommended Mix</span>
+                            <span id="calc-mode-badge" class="px-2.5 py-0.5 rounded bg-forest-800 text-blaze-400 text-xs font-bold uppercase">Maintenance Rate</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-lg bg-charcoal-900 border border-forest-800">
+                                <span class="text-xs uppercase tracking-wider text-bone-400 block">Relapse Needed</span>
+                                <span id="calc-additive-lbs" class="font-display text-3xl sm:text-4xl font-bold text-blaze-500 mt-1 block">2.0 lbs</span>
+                                <span id="calc-additive-cups" class="text-xs text-bone-300 mt-1 block">(~4 Level Cups)</span>
+                            </div>
+                            <div class="p-4 rounded-lg bg-charcoal-900 border border-forest-800">
+                                <span class="text-xs uppercase tracking-wider text-bone-400 block">Est. Coverage</span>
+                                <span id="calc-duration" class="font-display text-3xl sm:text-4xl font-bold text-bone-100 mt-1 block">14 Days</span>
+                                <span class="text-xs text-bone-300 mt-1 block">Moderate Herd Traffic</span>
+                            </div>
+                        </div>
+
+                        <div class="text-xs text-bone-300 bg-forest-950/80 border border-forest-800 rounded-lg p-3.5 leading-relaxed">
+                            <strong class="text-bone-100">Pro Tip:</strong> Layer half your corn, sprinkle half your Relapse ration, then top with remaining feed and additive so scent disperses from top to bottom as the feeder spins.
+                        </div>
+
+                        <button onclick="openOrderModal('Relapse Feed Additive (' + document.getElementById('calc-additive-lbs').textContent + ' mix)')" class="w-full py-4 rounded-xl bg-blaze-500 hover:bg-blaze-600 text-white font-display text-base font-bold uppercase tracking-wider shadow-lg transition-all cursor-pointer">
+                            Request Relapse Bags / Bulk Pricing
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TALBOT COUNTY, GEORGIA WHITETAIL HERITAGE & SEASON GUIDE -->
+    <section id="talbot-heritage" class="relative py-20 sm:py-28 bg-forest-950 border-b border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Column: Talbot County Story -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-forest-800 border border-forest-700 text-bone-200 text-xs font-bold uppercase tracking-widest">
+                        West-Central Georgia Roots
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-bone-100 leading-tight">
+                        Forged in <span class="text-blaze-500">Talbot County</span> Dirt
+                    </h2>
+                    <blockquote class="border-l-4 border-blaze-500 pl-4 py-1 italic text-lg text-bone-200 font-medium">
+                        “Born in the red clay and thickets of West-Central Georgia—tested on mature bucks before it ever hits a bag.”
+                    </blockquote>
+                    <p class="text-bone-300 text-base leading-relaxed">
+                        Anyone who hunts Talbot County knows the terrain: rolling pine ridges, steep white-oak creek bottoms, and heavy cover bordering the Flint River watershed. Whitetails here have thick genetics and heavy hunting pressure—if a feed additive doesn’t hold a 4.5-year-old Talbot County buck in daylight, it doesn’t leave our shop.
+                    </p>
+
+                    <!-- Habitat Pillars -->
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-charcoal-900/80 border border-forest-800">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blaze-500 mt-1.5 shrink-0"></span>
+                            <div>
+                                <h4 class="font-display text-base font-bold uppercase text-bone-100">Pine Ridges & Cutovers</h4>
+                                <p class="text-xs text-bone-300 mt-0.5">Cuts through heavy pine needle scent to draw bucks out of thick bedding cover.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-charcoal-900/80 border border-forest-800">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blaze-500 mt-1.5 shrink-0"></span>
+                            <div>
+                                <h4 class="font-display text-base font-bold uppercase text-bone-100">Hardwood Bottoms & Mast Competition</h4>
+                                <p class="text-xs text-bone-300 mt-0.5">Keeps feeders competitive even when white oaks start dropping in October.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-charcoal-900/80 border border-forest-800">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blaze-500 mt-1.5 shrink-0"></span>
+                            <div>
+                                <h4 class="font-display text-base font-bold uppercase text-bone-100">Flint River Corridor Genetics</h4>
+                                <p class="text-xs text-bone-300 mt-0.5">Mineral-backed formulation tailored to maximize frame and mass on Georgia bucks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Georgia Season & Feeder Strategy Guide -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-2xl bg-charcoal-900 border border-forest-700 p-6 sm:p-8 shadow-2xl">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-blaze-400">Seasonal Playbook</span>
+                                <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-bone-100">
+                                    Georgia Season & Feeder Strategy
+                                </h3>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Phase Tabs -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6" role="tablist">
+                            <button type="button" onclick="switchSeasonTab('velvet')" id="tab-velvet" class="season-tab px-4 py-3.5 rounded-xl bg-blaze-500 text-white font-display text-sm font-bold uppercase tracking-wider text-center shadow transition-all cursor-pointer">
+                                1. Pre-Season / Velvet
+                            </button>
+                            <button type="button" onclick="switchSeasonTab('rut')" id="tab-rut" class="season-tab px-4 py-3.5 rounded-xl bg-charcoal-800 hover:bg-forest-800 text-bone-300 border border-forest-700 font-display text-sm font-bold uppercase tracking-wider text-center transition-all cursor-pointer">
+                                2. Archery & Rut
+                            </button>
+                            <button type="button" onclick="switchSeasonTab('lateseason')" id="tab-lateseason" class="season-tab px-4 py-3.5 rounded-xl bg-charcoal-800 hover:bg-forest-800 text-bone-300 border border-forest-700 font-display text-sm font-bold uppercase tracking-wider text-center transition-all cursor-pointer">
+                                3. Late Season / Post-Rut
+                            </button>
+                        </div>
+
+                        <!-- Tab Content Display Area -->
+                        <div id="season-content" class="rounded-xl bg-charcoal-950 border border-forest-800 p-6 space-y-5">
+                            <!-- Default Tab: Velvet -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-forest-800 pb-4">
+                                <div>
+                                    <span class="text-xs font-mono uppercase text-blaze-400">Spring & Summer • May – August</span>
+                                    <h4 class="font-display text-2xl font-bold uppercase text-bone-100 mt-0.5">Bachelor Groups & Antler Development</h4>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-forest-800 text-bone-200 text-xs font-bold uppercase">
+                                    Mix: 1 lb / 50 lbs Protein or Corn
+                                </span>
+                            </div>
+                            <p class="text-sm sm:text-base text-bone-300 leading-relaxed">
+                                During hot Georgia summers, bucks form predictable bachelor groups and require peak mineral intake to push tine length and mass before velvet shed. Top-dressing troughs and gravity feeders with Relapse establishes a daily habit weeks before opening day of archery season.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div class="p-4 rounded-lg bg-charcoal-900 border border-forest-800">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-blaze-400 block mb-1">Camera Setup Tip</span>
+                                    <p class="text-xs text-bone-300">Place cell cams 15–20 yards off feeder sites facing north to inventory mature bucks without educating them.</p>
+                                </div>
+                                <div class="p-4 rounded-lg bg-charcoal-900 border border-forest-800">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-blaze-400 block mb-1">Feeder Placement</span>
+                                    <p class="text-xs text-bone-300">Set along shaded creek drains and pine plantation edges close to water sources.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FIELD REPORTS & TROPHY WALL (INTERACTIVE SHOWCASE) -->
+    <section id="field-reports" class="py-20 sm:py-28 bg-charcoal-900 border-b border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header & Filter Controls -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blaze-500/15 border border-blaze-500/40 text-blaze-400 text-xs font-bold uppercase tracking-widest mb-3">
+                        Georgia Hunter Proof
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-bone-100">
+                        Field Reports & <span class="text-blaze-500">Trophy Wall</span>
+                    </h2>
+                    <p class="mt-2 text-bone-300 text-base max-w-2xl">
+                        Real trail camera drops, feeder pull logs, and harvest reports from Talbot County and surrounding West-Central Georgia hunters running Relapse.
+                    </p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterReports('all')" data-filter="all" class="report-filter-btn px-4 py-2.5 rounded-lg bg-blaze-500 text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                        All Reports
+                    </button>
+                    <button onclick="filterReports('Trail Cam')" data-filter="Trail Cam" class="report-filter-btn px-4 py-2.5 rounded-lg bg-charcoal-800 hover:bg-forest-800 border border-forest-700 text-bone-200 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                        Trail Cam Drops
+                    </button>
+                    <button onclick="filterReports('Harvest')" data-filter="Harvest" class="report-filter-btn px-4 py-2.5 rounded-lg bg-charcoal-800 hover:bg-forest-800 border border-forest-700 text-bone-200 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                        Harvests
+                    </button>
+                    <button onclick="filterReports('Feeder Test')" data-filter="Feeder Test" class="report-filter-btn px-4 py-2.5 rounded-lg bg-charcoal-800 hover:bg-forest-800 border border-forest-700 text-bone-200 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                        Feeder Tests
+                    </button>
+                </div>
+            </div>
+
+            <!-- Reports Cards Grid -->
+            <div id="reports-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+
+            <!-- Submit Your Trail Cam / Harvest Report Form -->
+            <div class="mt-16 rounded-2xl bg-charcoal-800 border border-forest-700 p-6 sm:p-10 shadow-xl">
+                <div class="max-w-3xl mb-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blaze-400">Join the McGill Outdoors Logbook</span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-bone-100 mt-1">
+                        Submit Your Trail Cam or Harvest Report
+                    </h3>
+                    <p class="text-sm text-bone-300 mt-1">
+                        Running Relapse on your lease or property? Post your field observations directly to our community wall below.
+                    </p>
+                </div>
+
+                <form id="report-form" onsubmit="handleReportSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label for="rep-name" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1.5">Hunter Name *</label>
+                        <input id="rep-name" type="text" required placeholder="e.g., Travis M." class="w-full px-3.5 py-3 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                    </div>
+                    <div>
+                        <label for="rep-county" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1.5">County / State *</label>
+                        <input id="rep-county" type="text" required placeholder="e.g., Talbot County, GA" class="w-full px-3.5 py-3 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                    </div>
+                    <div>
+                        <label for="rep-category" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1.5">Report Type *</label>
+                        <select id="rep-category" class="w-full px-3.5 py-3 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                            <option value="Trail Cam">Trail Cam Drop</option>
+                            <option value="Harvest">Harvest Report</option>
+                            <option value="Feeder Test">Feeder Pull Test</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="rep-headline" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1.5">Buck / Sighting Title *</label>
+                        <input id="rep-headline" type="text" required placeholder="e.g., Heavy 9-Pt in Daylight" class="w-full px-3.5 py-3 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label for="rep-notes" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1.5">Field Notes & Mix Details *</label>
+                        <input id="rep-notes" type="text" required placeholder="Tell us how fast deer hit the feeder, mix ratio used, weather, or buck behavior..." class="w-full px-3.5 py-3 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full py-3 px-5 rounded-lg bg-blaze-500 hover:bg-blaze-600 text-white font-display font-bold uppercase tracking-wider text-sm shadow-lg transition-all cursor-pointer">
+                            Post &amp; Email Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. DIRECT ORDER / DEALER INQUIRY BANNER & FOOTER -->
+    <section id="contact" class="py-16 sm:py-20 bg-gradient-to-r from-forest-900 via-forest-950 to-charcoal-950 border-b border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-2xl bg-charcoal-900/90 border border-blaze-500/40 p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-2xl">
+                <div class="space-y-3 max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blaze-400">Direct Orders & Retail Partners</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-bone-100">
+                        Ready to Put <span class="text-blaze-500">Relapse</span> in Your Feeders?
+                    </h2>
+                    <p class="text-bone-300 text-base">
+                        Available for individual hunters, hunting clubs, and Georgia outdoor retailers. Reach out for local pickup in Talbot County, shipping quotes, or dealer wholesale pricing.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto shrink-0">
+                    <button onclick="openOrderModal('Individual / Club Order')" class="px-7 py-4 rounded-xl bg-blaze-500 hover:bg-blaze-600 text-white font-display text-base font-bold uppercase tracking-wider shadow-lg transition-all cursor-pointer text-center">
+                        Order Relapse Now
+                    </button>
+                    <button onclick="openOrderModal('Retail Dealer Partnership')" class="px-7 py-4 rounded-xl bg-charcoal-800 hover:bg-forest-800 border border-forest-700 text-bone-100 font-display text-base font-bold uppercase tracking-wider transition-all cursor-pointer text-center">
+                        Become a Dealer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal-950 text-bone-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-forest-900">
+                <!-- Brand -->
+                <div class="space-y-3">
+                    <a href="#home" class="inline-block group" aria-label="McGill Outdoors, LLC">
+                        <img
+                            src="/images/mcgilloutdoors_logo.PNG"
+                            alt="McGill Outdoors, LLC - Est. 2026 Georgia - Born Outdoors. Built to Last."
+                            onerror="this.onerror=null;this.src='https://placehold.co/240x110/111412/d96b27?text=McGill+Outdoors%2C+LLC';"
+                            class="h-16 sm:h-20 w-auto object-contain rounded-lg transition-transform duration-200 group-hover:scale-[1.02]"
+                        />
+                        <span class="sr-only">McGill Outdoors, LLC</span>
+                    </a>
+                    <p class="text-sm text-bone-400 leading-relaxed max-w-sm">
+                        Talbot County, Georgia whitetail heritage and home of Relapse Deer Attracting Feed Additive. Built by hunters, proven in the woods.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display text-sm font-bold uppercase tracking-widest text-bone-100 mb-3">Navigation</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-blaze-400 transition-colors">Home</a></li>
+                        <li><a href="#relapse" class="hover:text-blaze-400 transition-colors">Relapse Feed Additive</a></li>
+                        <li><a href="#calculator" class="hover:text-blaze-400 transition-colors">Feed Mix Calculator</a></li>
+                        <li><a href="#talbot-heritage" class="hover:text-blaze-400 transition-colors">Talbot County Heritage</a></li>
+                        <li><a href="#field-reports" class="hover:text-blaze-400 transition-colors">Field Reports & Trophy Wall</a></li>
+                    </ul>
+                </div>
+
+                <!-- Location & Social -->
+                <div>
+                    <h4 class="font-display text-sm font-bold uppercase tracking-widest text-bone-100 mb-3">Connect With Us</h4>
+                    <p class="text-sm text-bone-300 mb-2">
+                        📍 Based in Talbot County, Georgia
+                    </p>
+                    <p class="text-sm text-bone-300 mb-4">
+                        ✉️ <a href="mailto:jmcgilld@yahoo.com" class="text-blaze-400 hover:text-blaze-500 font-semibold underline underline-offset-4 transition-colors">jmcgilld@yahoo.com</a>
+                    </p>
+                    <a href="https://www.facebook.com/share/1CXKtjNXrf/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-forest-900 hover:bg-forest-800 border border-forest-700 text-bone-100 text-sm font-semibold transition-colors">
+                        <svg class="w-4 h-4 text-blaze-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                        </svg>
+                        McGill Outdoors on Facebook
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-bone-400">
+                <p>&copy; <span id="current-year"></span> McGill Outdoors, LLC. All rights reserved. Hunt ethically and follow all Georgia DNR regulations.</p>
+                <p>Talbot County, GA • <a href="mailto:jmcgilld@yahoo.com" class="hover:text-blaze-400 transition-colors">jmcgilld@yahoo.com</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE ORDER / DEALER INQUIRY MODAL -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg rounded-2xl bg-charcoal-900 border border-forest-700 p-6 sm:p-8 shadow-2xl">
+            <button onclick="closeOrderModal()" aria-label="Close Modal" class="absolute top-4 right-4 p-2 rounded-lg bg-charcoal-800 text-bone-300 hover:text-white cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <span class="text-xs font-bold uppercase tracking-widest text-blaze-400">McGill Outdoors, LLC</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-bone-100 mt-1">
+                Order & Bulk Inquiry
+            </h3>
+            <p class="text-sm text-bone-300 mt-1 mb-5">
+                Submit your request for <strong class="text-bone-100">Relapse Feed Additive</strong>. Inquiries route directly to <a href="mailto:jmcgilld@yahoo.com" class="text-blaze-400 hover:text-blaze-500 font-semibold underline underline-offset-2">jmcgilld@yahoo.com</a> for pricing, Talbot County pickup, or shipping details.
+            </p>
+
+            <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="ord-type" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1">Inquiry Type</label>
+                    <input id="ord-type" type="text" required class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ord-name" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1">Full Name *</label>
+                        <input id="ord-name" type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                    </div>
+                    <div>
+                        <label for="ord-phone" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1">Phone or Email *</label>
+                        <input id="ord-phone" type="text" required placeholder="(706) 555-0199" class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ord-qty" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1">Estimated Quantity</label>
+                        <select id="ord-qty" class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                            <option value="1-3 Bags (Trial Pack)">1 – 3 Bags (Trial Pack)</option>
+                            <option value="4-10 Bags (Club / Lease)">4 – 10 Bags (Club / Lease)</option>
+                            <option value="Bulk Bucket / Case">Bulk Bucket / Case</option>
+                            <option value="Retail Store Wholesale">Retail Store Wholesale</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="ord-location" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1">City / County</label>
+                        <input id="ord-location" type="text" placeholder="e.g., Talbotton / Columbus, GA" class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                    </div>
+                </div>
+                <div>
+                    <label for="ord-notes" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1">Additional Notes</label>
+                    <textarea id="ord-notes" rows="2" placeholder="Local Talbot County pickup or shipping address..." class="w-full px-3.5 py-2 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500"></textarea>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button type="submit" class="flex-1 py-3.5 rounded-xl bg-blaze-500 hover:bg-blaze-600 text-white font-display font-bold uppercase tracking-wider text-sm shadow-lg transition-all cursor-pointer">
+                        Email Inquiry to Jay McGill
+                    </button>
+                    <a href="https://www.facebook.com/share/1CXKtjNXrf/" target="_blank" rel="noopener noreferrer" class="py-3.5 px-5 rounded-xl bg-forest-800 hover:bg-forest-700 border border-forest-700 text-bone-100 font-display font-bold uppercase tracking-wider text-sm text-center transition-all">
+                        Message on Facebook
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST MESSAGE BANNER (Replaces alert() cleanly & provides one-click copy) -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-md rounded-xl bg-forest-800 border border-blaze-500 px-5 py-4 shadow-2xl text-bone-100">
+        <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-blaze-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div class="flex-1">
+                <div class="flex items-center justify-between gap-2">
+                    <h4 id="toast-title" class="font-display text-sm font-bold uppercase tracking-wider text-white">Success</h4>
+                    <button type="button" onclick="hideToast()" aria-label="Dismiss notification" class="text-bone-300 hover:text-white text-xs cursor-pointer">✕</button>
+                </div>
+                <p id="toast-message" class="text-xs text-bone-200 mt-0.5 leading-relaxed"></p>
+                <div id="toast-actions" class="hidden mt-3 pt-2.5 border-t border-forest-700 flex flex-wrap items-center gap-2">
+                    <a id="toast-mailto-link" href="mailto:jmcgilld@yahoo.com" class="px-3 py-1.5 rounded-lg bg-blaze-500 hover:bg-blaze-600 text-white text-xs font-bold uppercase tracking-wider transition-colors">
+                        Open Email App
+                    </a>
+                    <button type="button" onclick="copyLastEmailDetails()" id="copy-email-btn" class="px-3 py-1.5 rounded-lg bg-charcoal-900 hover:bg-charcoal-950 border border-forest-700 text-bone-100 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                        Copy Email Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application JavaScript -->
+    <script>
+        // Destination Email Configuration
+        const RECIPIENT_EMAIL = 'jmcgilld@yahoo.com';
+        let lastFormattedEmailText = '';
+
+        // Set Current Copyright Year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 1. Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            menuIconOpen.classList.toggle('hidden', isHidden);
+            menuIconClose.classList.toggle('hidden', !isHidden);
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            });
+        });
+
+        // 2. Relapse Feed Mix Calculator Logic
+        let currentFeedWeight = 100;
+        let potencyMode = 'standard'; // 'standard' (1 lb per 50 lbs) or 'heavy' (1.5 lbs per 50 lbs)
+
+        function setFeedWeight(lbs) {
+            currentFeedWeight = lbs;
+            document.getElementById('feed-slider').value = Math.min(lbs, 1000);
+            document.getElementById('feed-input').value = lbs;
+            updateCalculator(lbs);
+        }
+
+        function setPotencyRate(mode) {
+            potencyMode = mode;
+            const stdBtn = document.getElementById('rate-standard');
+            const hvyBtn = document.getElementById('rate-heavy');
+            const badge = document.getElementById('calc-mode-badge');
+
+            if (mode === 'standard') {
+                stdBtn.className = 'px-3.5 py-2 rounded-lg bg-forest-700 border border-blaze-500 text-xs font-bold uppercase tracking-wider text-bone-100 cursor-pointer';
+                hvyBtn.className = 'px-3.5 py-2 rounded-lg bg-charcoal-800 border border-forest-700 text-xs font-bold uppercase tracking-wider text-bone-300 hover:border-blaze-500 cursor-pointer';
+                badge.textContent = 'Maintenance Rate';
+            } else {
+                hvyBtn.className = 'px-3.5 py-2 rounded-lg bg-forest-700 border border-blaze-500 text-xs font-bold uppercase tracking-wider text-bone-100 cursor-pointer';
+                stdBtn.className = 'px-3.5 py-2 rounded-lg bg-charcoal-800 border border-forest-700 text-xs font-bold uppercase tracking-wider text-bone-300 hover:border-blaze-500 cursor-pointer';
+                badge.textContent = 'Hot Site / Pre-Rut';
+            }
+            updateCalculator(currentFeedWeight);
+        }
+
+        function updateCalculator(val) {
+            const lbs = Math.max(1, parseFloat(val) || 50);
+            currentFeedWeight = lbs;
+            document.getElementById('feed-input').value = lbs;
+            if (lbs <= 1000) {
+                document.getElementById('feed-slider').value = lbs;
+            }
+
+            // Ratio: 1 lb per 50 lbs corn (0.02) or 1.5 lbs per 50 lbs corn (0.03)
+            const ratio = potencyMode === 'standard' ? 0.02 : 0.03;
+            const relapseLbs = (lbs * ratio).toFixed(1);
+            const approxCups = Math.max(1, Math.round(relapseLbs * 2));
+            // Estimate ~7 lbs feed consumed per day by moderate local herd
+            const estDays = Math.max(1, Math.round(lbs / 7));
+
+            document.getElementById('calc-additive-lbs').textContent = `${relapseLbs} lbs`;
+            document.getElementById('calc-additive-cups').textContent = `(~${approxCups} Level Cups)`;
+            document.getElementById('calc-duration').textContent = `${estDays} Days`;
+        }
+
+        // 3. Interactive Georgia Season Strategy Tabs
+        const seasonData = {
+            velvet: {
+                timeframe: 'Spring & Summer • May – August',
+                title: 'Bachelor Groups & Antler Development',
+                mix: 'Mix: 1 lb / 50 lbs Protein or Corn',
+                body: 'During hot Georgia summers, bucks form predictable bachelor groups and require peak mineral intake to push tine length and mass before velvet shed. Top-dressing troughs and gravity feeders with Relapse establishes a daily habit weeks before opening day of archery season.',
+                tip1Title: 'Camera Setup Tip',
+                tip1Body: 'Place cell cams 15–20 yards off feeder sites facing north to inventory mature bucks without educating them.',
+                tip2Title: 'Feeder Placement',
+                tip2Body: 'Set along shaded creek drains and pine plantation edges close to water sources.'
+            },
+            rut: {
+                timeframe: 'Fall Hunting Season • September – November',
+                title: 'Early Archery & Talbot County Rut',
+                mix: 'Mix: 1.5 lbs / 50 lbs Corn (Hot Rate)',
+                body: 'When white-oak acorns drop and bucks start checking scrapes across West-Central Georgia, plain corn often sits untouched. Increasing to the Hot Site Relapse ratio keeps cruising bucks stopping to check your feeder lanes—even during peak November rutting activity.',
+                tip1Title: 'Stand & Wind Strategy',
+                tip1Body: 'Hang stands 30–50 yards downwind of the feeder on travel pinch points rather than directly over the pile.',
+                tip2Title: 'Scent Refresh Schedule',
+                tip2Body: 'Top-dress feeders ahead of cold fronts when barometric pressure rises and daylight movement spikes.'
+            },
+            lateseason: {
+                timeframe: 'Winter Recovery • December – January',
+                title: 'Late Season & Post-Rut Replenishment',
+                mix: 'Mix: 1 lb / 50 lbs High-Energy Corn',
+                body: 'After weeks of chasing, mature bucks are run down and desperate for high-calorie carbohydrates and trace minerals. With browse depleted across pine cutovers, a Relapse-treated feeder becomes the #1 calorie magnet on your property through closing weekend.',
+                tip1Title: 'Afternoon Thermal Timing',
+                tip1Body: 'Focus evening sits on south-facing slopes where bucks stage before hitting Relapse feeders right before dusk.',
+                tip2Title: 'Herd Carryover',
+                tip2Body: 'Continue feeding post-season to help bred does and depleted bucks enter spring green-up in peak condition.'
+            }
+        };
+
+        function switchSeasonTab(phase) {
+            // Update tab button styles
+            document.querySelectorAll('.season-tab').forEach(btn => {
+                btn.className = 'season-tab px-4 py-3.5 rounded-xl bg-charcoal-800 hover:bg-forest-800 text-bone-300 border border-forest-700 font-display text-sm font-bold uppercase tracking-wider text-center transition-all cursor-pointer';
+            });
+            const activeBtn = document.getElementById(`tab-${phase}`);
+            activeBtn.className = 'season-tab px-4 py-3.5 rounded-xl bg-blaze-500 text-white font-display text-sm font-bold uppercase tracking-wider text-center shadow transition-all cursor-pointer';
+
+            // Inject tab content
+            const data = seasonData[phase];
+            document.getElementById('season-content').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-forest-800 pb-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase text-blaze-400">${data.timeframe}</span>
+                        <h4 class="font-display text-2xl font-bold uppercase text-bone-100 mt-0.5">${data.title}</h4>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-forest-800 text-bone-200 text-xs font-bold uppercase">
+                        ${data.mix}
+                    </span>
+                </div>
+                <p class="text-sm sm:text-base text-bone-300 leading-relaxed">
+                    ${data.body}
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="p-4 rounded-lg bg-charcoal-900 border border-forest-800">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blaze-400 block mb-1">${data.tip1Title}</span>
+                        <p class="text-xs text-bone-300">${data.tip1Body}</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-charcoal-900 border border-forest-800">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blaze-400 block mb-1">${data.tip2Title}</span>
+                        <p class="text-xs text-bone-300">${data.tip2Body}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 4. Field Reports & Trophy Wall Data & Dynamic Rendering
+        const fieldReports = [
+            {
+                id: 1,
+                category: 'Trail Cam',
+                date: 'Featured Cam Drop',
+                location: 'Talbot County, GA',
+                hunter: 'McGill Outdoors Trail Cam',
+                headline: '“The Landlord” — Heavy 10-Point Locking Down the Feeder',
+                notes: 'Caught on night cam standing right under the tripod feeder treated with Relapse. Heavy mass, tall G2s and G3s, and zero hesitation stepping into the open.',
+                stats: '10-Pt • “The Landlord”'
+            },
+            {
+                id: 2,
+                category: 'Feeder Test',
+                date: '1 Week Ago',
+                location: 'Meriwether / Talbot Line, GA',
+                hunter: 'Caleb W.',
+                headline: 'Side-by-Side Corn vs. Relapse Pull Test',
+                notes: 'Put two identical gravity feeders 60 yards apart on a pine ridge. Deer cleaned out the Relapse-treated corn twice as fast and licked the dirt underneath.',
+                stats: '2.1x Faster Feed Draw'
+            },
+            {
+                id: 3,
+                category: 'Harvest',
+                date: '2 Weeks Ago',
+                location: 'Talbot County, GA',
+                hunter: 'Dylan R.',
+                headline: 'Heavy-Massed 8-Pointer Down on Cold Front',
+                notes: 'Tracked this buck all summer on Relapse mineral and corn sites. Caught him cruising downwind of our feeder lane at 5:15 PM right after a rain shower.',
+                stats: '8-Pt • 195 lbs Live Wt.'
+            }
+        ];
+
+        let activeReportFilter = 'all';
+
+        function renderReports() {
+            const grid = document.getElementById('reports-grid');
+            const filtered = activeReportFilter === 'all'
+                ? fieldReports
+                : fieldReports.filter(r => r.category === activeReportFilter);
+
+            grid.innerHTML = filtered.map(report => `
+                <article class="rounded-2xl bg-charcoal-800 border border-forest-800 p-6 flex flex-col justify-between hover:border-blaze-500/50 transition-all shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded bg-forest-900 border border-forest-700 text-blaze-400 text-xs font-bold uppercase tracking-wider">
+                                ${report.category}
+                            </span>
+                            <span class="text-xs font-mono text-bone-400">${report.date}</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold uppercase text-bone-100 leading-snug mb-2">
+                            ${escapeHTML(report.headline)}
+                        </h3>
+                        <p class="text-sm text-bone-300 leading-relaxed mb-5">
+                            “${escapeHTML(report.notes)}”
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-forest-800/80 flex items-center justify-between text-xs">
+                        <div>
+                            <span class="font-bold text-bone-100 block">${escapeHTML(report.hunter)}</span>
+                            <span class="text-bone-400">${escapeHTML(report.location)}</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-charcoal-950 border border-forest-800 text-bone-200 font-semibold">
+                            ${escapeHTML(report.stats)}
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterReports(category) {
+            activeReportFilter = category;
+            document.querySelectorAll('.report-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'report-filter-btn px-4 py-2.5 rounded-lg bg-blaze-500 text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer';
+                } else {
+                    btn.className = 'report-filter-btn px-4 py-2.5 rounded-lg bg-charcoal-800 hover:bg-forest-800 border border-forest-700 text-bone-200 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer';
+                }
+            });
+            renderReports();
+        }
+
+        function handleReportSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('rep-name').value.trim();
+            const county = document.getElementById('rep-county').value.trim();
+            const category = document.getElementById('rep-category').value;
+            const headline = document.getElementById('rep-headline').value.trim();
+            const notes = document.getElementById('rep-notes').value.trim();
+
+            fieldReports.unshift({
+                id: Date.now(),
+                category,
+                date: 'Just Now',
+                location: county,
+                hunter: name,
+                headline,
+                notes,
+                stats: 'Verified Hunter Log'
+            });
+
+            const subject = `McGill Outdoors Field Report [${category}] - ${headline}`;
+            const bodyLines = [
+                'New Field Report Submission for McGill Outdoors, LLC',
+                '==================================================',
+                `Hunter Name: ${name}`,
+                `County / State: ${county}`,
+                `Report Type: ${category}`,
+                `Buck / Sighting Title: ${headline}`,
+                '',
+                'Field Notes & Mix Details:',
+                notes,
+                '',
+                `Submitted via McGill Outdoors Website (${new Date().toLocaleDateString()})`
+            ];
+            const bodyText = bodyLines.join('\n');
+            const mailtoHref = buildMailtoLink(subject, bodyText);
+
+            e.target.reset();
+            filterReports('all');
+            triggerEmailDispatch(
+                mailtoHref,
+                subject,
+                bodyText,
+                'Field Report Logged & Ready to Send',
+                `Posted to the wall and prepared for ${RECIPIENT_EMAIL}. If your email app didn't open automatically, use the buttons below.`
+            );
+        }
+
+        // 5. Order & Bulk Inquiry Modal Logic
+        const orderModal = document.getElementById('order-modal');
+
+        function openOrderModal(inquirySubject) {
+            document.getElementById('ord-type').value = inquirySubject || 'Relapse Feed Additive';
+            orderModal.classList.remove('hidden');
+            orderModal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.add('hidden');
+            orderModal.classList.remove('flex');
+        }
+
+        // Close modal when clicking backdrop
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) closeOrderModal();
+        });
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            const inquiryType = document.getElementById('ord-type').value.trim();
+            const name = document.getElementById('ord-name').value.trim();
+            const contact = document.getElementById('ord-phone').value.trim();
+            const qty = document.getElementById('ord-qty').value;
+            const location = document.getElementById('ord-location').value.trim() || 'Not specified';
+            const notes = document.getElementById('ord-notes').value.trim() || 'None';
+
+            const subject = `McGill Outdoors Inquiry: ${inquiryType} (${name})`;
+            const bodyLines = [
+                'New Order / Bulk Inquiry - McGill Outdoors, LLC',
+                '==============================================',
+                `Inquiry Type: ${inquiryType}`,
+                `Full Name: ${name}`,
+                `Phone or Email: ${contact}`,
+                `Estimated Quantity: ${qty}`,
+                `City / County: ${location}`,
+                '',
+                'Additional Notes:',
+                notes,
+                '',
+                `Sent via McGill Outdoors Website (${new Date().toLocaleDateString()})`
+            ];
+            const bodyText = bodyLines.join('\n');
+            const mailtoHref = buildMailtoLink(subject, bodyText);
+
+            closeOrderModal();
+            e.target.reset();
+            triggerEmailDispatch(
+                mailtoHref,
+                subject,
+                bodyText,
+                'Inquiry Prepared for Jay McGill',
+                `Opening an email to ${RECIPIENT_EMAIL} for your ${qty} request. You can also copy the full inquiry details below.`
+            );
+        }
+
+        // Build RFC-compliant mailto URI
+        function buildMailtoLink(subject, body) {
+            return `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        // Launch mailto link and show interactive confirmation banner with copy support
+        function triggerEmailDispatch(mailtoHref, subject, bodyText, toastTitle, toastMessage) {
+            lastFormattedEmailText = `To: ${RECIPIENT_EMAIL}\nSubject: ${subject}\n\n${bodyText}`;
+            showToast(toastTitle, toastMessage, mailtoHref);
+            try {
+                window.location.href = mailtoHref;
+            } catch (err) {
+                console.error('Mailto navigation blocked or unavailable:', err);
+            }
+        }
+
+        // One-click clipboard copy using document.execCommand('copy') for iframe compatibility
+        function copyLastEmailDetails() {
+            if (!lastFormattedEmailText) return;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = lastFormattedEmailText;
+            tempTextarea.setAttribute('readonly', '');
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.left = '-9999px';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+
+            let copied = false;
+            try {
+                copied = document.execCommand('copy');
+            } catch (err) {
+                copied = false;
+            }
+            document.body.removeChild(tempTextarea);
+
+            const copyBtn = document.getElementById('copy-email-btn');
+            if (copied && copyBtn) {
+                const originalLabel = copyBtn.textContent;
+                copyBtn.textContent = 'Copied to Clipboard!';
+                setTimeout(() => {
+                    copyBtn.textContent = originalLabel;
+                }, 2500);
+            }
+        }
+
+        // Custom Toast Notification Helper
+        let toastTimeout;
+        function showToast(title, message, mailtoHref = null) {
+            const banner = document.getElementById('toast-banner');
+            const actionsEl = document.getElementById('toast-actions');
+            const mailtoLinkEl = document.getElementById('toast-mailto-link');
+
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            if (mailtoHref) {
+                mailtoLinkEl.href = mailtoHref;
+                actionsEl.classList.remove('hidden');
+            } else {
+                actionsEl.classList.add('hidden');
+            }
+
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 12000);
+        }
+
+        function hideToast() {
+            clearTimeout(toastTimeout);
+            document.getElementById('toast-banner').classList.add('hidden');
+        }
+
+        // HTML Sanitization Helper for User-Generated Field Reports
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Initialize Initial Views
+        renderReports();
+    </script>
+</body>
+</html>
