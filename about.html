@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About McGill Outdoors, LLC | Our Story &amp; The Relapse Philosophy</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Google Fonts: Oswald for rugged headers & Inter for crisp readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            950: '#0c1711',
+                            900: '#14261c',
+                            800: '#1c3527',
+                            700: '#264735',
+                        },
+                        charcoal: {
+                            950: '#0b0d0c',
+                            900: '#111412',
+                            800: '#191e1b',
+                            700: '#262d29',
+                        },
+                        blaze: {
+                            500: '#d96b27',
+                            600: '#c25a1b',
+                            400: '#eb8342',
+                        },
+                        bone: {
+                            100: '#f4f2ec',
+                            200: '#e5e1d5',
+                            300: '#c7c1b0',
+                            400: '#9c9686',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-charcoal-900 text-bone-100 font-sans antialiased selection:bg-blaze-500 selection:text-white overflow-x-hidden">
+
+    <!-- Subtle Topographic SVG Pattern Definition -->
+    <svg class="hidden" width="0" height="0" aria-hidden="true">
+        <defs>
+            <pattern id="topo-pattern" width="240" height="240" patternUnits="userSpaceOnUse">
+                <path d="M0 40 Q 60 10, 120 40 T 240 40 M0 90 Q 70 50, 140 90 T 240 90 M0 150 Q 50 190, 120 150 T 240 150 M0 205 Q 80 175, 160 205 T 240 205" fill="none" stroke="#f4f2ec" stroke-opacity="0.04" stroke-width="1.2"/>
+                <circle cx="120" cy="120" r="45" fill="none" stroke="#f4f2ec" stroke-opacity="0.03" stroke-width="1"/>
+                <circle cx="120" cy="120" r="22" fill="none" stroke="#f4f2ec" stroke-opacity="0.03" stroke-width="1"/>
+            </pattern>
+        </defs>
+    </svg>
+
+    <!-- Sticky Responsive Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-charcoal-950/95 backdrop-blur-md border-b border-forest-800/80 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Official McGill Outdoors Brand Logo -->
+                <a href="#about-hero" class="flex items-center group" aria-label="McGill Outdoors, LLC - About Us">
+                    <img
+                        src="https://jaymcgill-maker.github.io/mcgilloutdoors/mcgilloutdoors_logo.PNG"
+                        alt="McGill Outdoors, LLC - Est. 2026 Georgia - Born Outdoors. Built to Last."
+                        onerror="this.style.display='none'; document.getElementById('nav-logo-fallback').classList.remove('hidden');"
+                        class="h-12 md:h-14 w-auto object-contain rounded-md transition-transform duration-200 group-hover:scale-[1.03]"
+                    />
+                    <span id="nav-logo-fallback" class="hidden font-display text-xl font-bold uppercase tracking-wider text-bone-100 border border-blaze-500/60 px-3 py-1.5 rounded-md bg-forest-950">
+                        McGill <span class="text-blaze-500">Outdoors</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7">
+                    <a href="#about-hero" class="text-sm font-semibold uppercase tracking-wider text-blaze-400 transition-colors">About</a>
+                    <a href="#born-in-georgia" class="text-sm font-semibold uppercase tracking-wider text-bone-200 hover:text-blaze-400 transition-colors">Our Roots</a>
+                    <a href="#small-shaker" class="text-sm font-semibold uppercase tracking-wider text-bone-200 hover:text-blaze-400 transition-colors">The Formula</a>
+                    <a href="#everyday-hunter" class="text-sm font-semibold uppercase tracking-wider text-bone-200 hover:text-blaze-400 transition-colors">Our Mission</a>
+                    <a href="#the-future" class="text-sm font-semibold uppercase tracking-wider text-bone-200 hover:text-blaze-400 transition-colors">What’s Next</a>
+                    <button type="button" onclick="openOrderModal('Relapse Feed Additive')" class="px-4 py-2.5 rounded-lg bg-blaze-500 hover:bg-blaze-600 text-white text-sm font-display font-bold uppercase tracking-wider shadow-md transition-all cursor-pointer">
+                        Order / Inquire
+                    </button>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-3 rounded-lg bg-charcoal-800 border border-forest-700 text-bone-100 hover:text-blaze-400 focus:outline-none cursor-pointer">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal-950 border-b border-forest-800 px-4 pt-3 pb-6 space-y-2">
+            <a href="#about-hero" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-display uppercase tracking-wider text-blaze-400 bg-forest-900/50">About McGill Outdoors</a>
+            <a href="#born-in-georgia" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-display uppercase tracking-wider text-bone-100 hover:bg-forest-900">Born in the Georgia Woods</a>
+            <a href="#small-shaker" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-display uppercase tracking-wider text-bone-100 hover:bg-forest-900">Small Shaker. Big Impact.</a>
+            <a href="#everyday-hunter" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-display uppercase tracking-wider text-bone-100 hover:bg-forest-900">Standing Up for the Everyday Hunter</a>
+            <a href="#the-future" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-display uppercase tracking-wider text-bone-100 hover:bg-forest-900">The Beginning of Something Bigger</a>
+            <div class="pt-2">
+                <button type="button" onclick="openOrderModal('Relapse Feed Additive')" class="w-full py-3.5 rounded-lg bg-blaze-500 hover:bg-blaze-600 text-white font-display font-bold uppercase tracking-wider text-center shadow-lg cursor-pointer">
+                    Order Relapse / Dealer Inquiry
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. ABOUT HERO SECTION -->
+    <section id="about-hero" class="relative overflow-hidden bg-gradient-to-br from-forest-950 via-charcoal-900 to-forest-900 border-b border-forest-800">
+        <!-- Topographic Overlay -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="url(#topo-pattern)"/>
+        </svg>
+        <!-- Radial Ambient Glow -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-blaze-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-charcoal-900 to-transparent pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Story Lead -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-forest-800/90 border border-blaze-500/70 shadow-lg">
+                        <span class="flex h-2.5 w-2.5 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blaze-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-blaze-500"></span>
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-blaze-400">
+                            About McGill Outdoors, LLC • <span class="text-bone-100">West-Central Georgia</span>
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-bone-100 leading-[1.08]">
+                        RELAPSE: <span class="text-blaze-500">Changing the Way</span> Hunters Think About Deer Attractants
+                    </h1>
+
+                    <p class="font-display text-xl sm:text-2xl uppercase tracking-wide text-bone-200 font-semibold">
+                        Georgia-based outdoor company challenges industry conventions while keeping the everyday hunter in mind.
+                    </p>
+
+                    <div class="space-y-4 text-base sm:text-lg text-bone-300 max-w-2xl leading-relaxed">
+                        <p>
+                            In an industry filled with oversized bags, elaborate packaging, and big promises, one Georgia-based company is taking a different approach: <strong class="text-bone-100">less bulk, more flavor, and greater value.</strong>
+                        </p>
+                        <p>
+                            McGill Outdoors LLC is introducing <strong class="text-blaze-400">RELAPSE</strong>, a highly concentrated deer feed flavoring designed to enhance the deer feed hunters are already purchasing. Rather than selling another bulky feed mixture, RELAPSE utilizes a concentrated, dextrose-based flavor formula that can be applied to corn and other compatible deer feeds.
+                        </p>
+                    </div>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#born-in-georgia" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-blaze-500 hover:bg-blaze-600 text-white font-display text-lg font-bold uppercase tracking-wider shadow-xl shadow-blaze-500/20 transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                            </svg>
+                            Read Our Story
+                        </a>
+                        <button type="button" onclick="openOrderModal('Relapse Feed Additive')" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-forest-800 hover:bg-forest-700 border border-bone-400/30 text-bone-100 font-display text-lg font-bold uppercase tracking-wider shadow-lg transition-all cursor-pointer">
+                            Connect With Justin McGill
+                        </button>
+                    </div>
+
+                    <!-- Core Brand Pillars -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-forest-800/80 max-w-xl">
+                        <div>
+                            <span class="font-display text-2xl sm:text-3xl font-bold text-bone-100 block">MILL CREEK</span>
+                            <span class="text-xs uppercase tracking-wider text-bone-400">Farm-Tested Origin</span>
+                        </div>
+                        <div>
+                            <span class="font-display text-2xl sm:text-3xl font-bold text-blaze-500 block">ZERO</span>
+                            <span class="text-xs uppercase tracking-wider text-bone-400">Corncobs or Rice Hulls</span>
+                        </div>
+                        <div>
+                            <span class="font-display text-2xl sm:text-3xl font-bold text-bone-100 block">100%</span>
+                            <span class="text-xs uppercase tracking-wider text-bone-400">Flavor-First Formula</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Official Crest & Core Philosophy Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl bg-gradient-to-b from-forest-800 to-charcoal-950 border border-forest-700 p-6 sm:p-8 shadow-2xl space-y-6">
+                        <div class="flex justify-between items-center">
+                            <span class="px-3 py-1 rounded bg-charcoal-950/80 border border-forest-700 text-xs font-mono uppercase tracking-widest text-bone-300">
+                                EST. 2026 • GEORGIA
+                            </span>
+                            <span class="px-3 py-1 rounded bg-blaze-500/20 border border-blaze-500/50 text-xs font-bold uppercase tracking-wider text-blaze-400">
+                                MCGILL OUTDOORS, LLC
+                            </span>
+                        </div>
+
+                        <div class="rounded-xl bg-charcoal-950 border border-forest-800 p-5 flex items-center justify-center shadow-inner">
+                            <img
+                                src="https://jaymcgill-maker.github.io/mcgilloutdoors/mcgilloutdoors_logo.PNG"
+                                alt="McGill Outdoors, LLC Official Crest — Est. 2026 Georgia — Born Outdoors. Built to Last."
+                                onerror="this.style.display='none'; document.getElementById('hero-crest-fallback').classList.remove('hidden');"
+                                class="w-full max-w-[300px] h-auto object-contain rounded-lg mx-auto"
+                            />
+                            <div id="hero-crest-fallback" class="hidden py-10 px-6 text-center space-y-2">
+                                <p class="font-display text-3xl font-bold uppercase tracking-wider text-bone-100">McGill Outdoors, LLC</p>
+                                <p class="text-xs font-mono uppercase tracking-widest text-blaze-400">Born Outdoors. Built to Last.</p>
+                            </div>
+                        </div>
+
+                        <blockquote class="border-l-4 border-blaze-500 pl-4 py-1 text-sm sm:text-base text-bone-200 italic leading-relaxed">
+                            “Sometimes, innovation isn’t about adding more. It’s about making less go further.”
+                        </blockquote>
+
+                        <div class="pt-2 border-t border-forest-800 flex items-center justify-between text-xs text-bone-300">
+                            <span class="font-semibold uppercase tracking-wider text-bone-200">Founder: Justin McGill</span>
+                            <span class="text-blaze-400 font-bold uppercase tracking-wider">One Hit Is All It Takes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. BORN IN THE GEORGIA WOODS -->
+    <section id="born-in-georgia" class="py-20 sm:py-28 bg-charcoal-900 border-b border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Column: Narrative -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blaze-500/15 border border-blaze-500/40 text-blaze-400 text-xs font-bold uppercase tracking-widest">
+                        Origin Story • Mill Creek Farm
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-bone-100 leading-tight">
+                        Born in the <span class="text-blaze-500">Georgia Woods</span>
+                    </h2>
+                    <p class="text-base sm:text-lg text-bone-300 leading-relaxed">
+                        The concept behind RELAPSE originated at <strong class="text-bone-100">Mill Creek Farm</strong> in west-central Georgia, where founder <strong class="text-bone-100">Justin McGill</strong> began experimenting with different flavors and observing deer feeding behavior through trail cameras.
+                    </p>
+                    <p class="text-base text-bone-300 leading-relaxed">
+                        McGill observed deer returning to flavored feeding areas and, in some instances, continuing to paw at the ground after the feed was gone.
+                    </p>
+                    <p class="text-base text-bone-300 leading-relaxed">
+                        Those observations helped shape a product built around a straightforward philosophy: <strong class="text-bone-100">enhance the feed rather than sell more of it.</strong>
+                    </p>
+                </div>
+
+                <!-- Right Column: 3-Step Origin Timeline -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="rounded-2xl bg-charcoal-800 border border-forest-800 p-6 hover:border-blaze-500/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-forest-900 border border-forest-700 flex items-center justify-center font-display text-lg font-bold text-blaze-500 shrink-0">01</span>
+                            <div>
+                                <h3 class="font-display text-xl font-bold uppercase text-bone-100">Field Trials at Mill Creek Farm</h3>
+                                <p class="text-sm text-bone-300 mt-1 leading-relaxed">
+                                    In west-central Georgia, Justin McGill tested flavor profiles directly on wild whitetails and monitored every visit on trail cameras.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-charcoal-800 border border-forest-800 p-6 hover:border-blaze-500/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-forest-900 border border-forest-700 flex items-center justify-center font-display text-lg font-bold text-blaze-500 shrink-0">02</span>
+                            <div>
+                                <h3 class="font-display text-xl font-bold uppercase text-bone-100">The Trail Camera Breakthrough</h3>
+                                <p class="text-sm text-bone-300 mt-1 leading-relaxed">
+                                    Deer didn’t just visit once—they returned repeatedly to flavored sites, even pawing at the dirt after every kernel of feed was gone.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-charcoal-800 border border-forest-800 p-6 hover:border-blaze-500/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-forest-900 border border-forest-700 flex items-center justify-center font-display text-lg font-bold text-blaze-500 shrink-0">03</span>
+                            <div>
+                                <h3 class="font-display text-xl font-bold uppercase text-bone-100">A Straightforward Philosophy</h3>
+                                <p class="text-sm text-bone-300 mt-1 leading-relaxed">
+                                    Instead of forcing hunters to haul more heavy bags, RELAPSE was built to supercharge the corn and feed you already buy.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SMALL SHAKER. BIG IMPACT. & FLAVOR SPOTLIGHT -->
+    <section id="small-shaker" class="relative py-20 sm:py-28 bg-forest-950 border-b border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-forest-800 border border-forest-700 text-blaze-400 text-xs font-bold uppercase tracking-widest mb-4">
+                    Simplicity • Convenience • Affordability
+                </div>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-bone-100">
+                    Small Shaker. <span class="text-blaze-500">Big Impact.</span>
+                </h2>
+                <p class="mt-4 text-bone-300 text-base sm:text-lg leading-relaxed">
+                    Perhaps the most interesting aspect of RELAPSE is its compact packaging. Instead of carrying another heavy bag into the woods, hunters can carry a small shaker and apply the concentrated flavoring directly to their existing deer feed.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left: Interactive Approach Comparison -->
+                <div class="lg:col-span-7 rounded-2xl bg-charcoal-900 border border-forest-700 p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-blaze-400">Why We Challenged Convention</span>
+                                <h3 class="font-display text-2xl font-bold uppercase text-bone-100 mt-1">Compare the Approach</h3>
+                            </div>
+                            <div class="inline-flex rounded-xl bg-charcoal-950 p-1 border border-forest-800" role="tablist">
+                                <button type="button" id="cmp-btn-relapse" onclick="switchComparison('relapse')" class="px-4 py-2 rounded-lg bg-blaze-500 text-white font-display text-xs font-bold uppercase tracking-wider transition-all cursor-pointer">
+                                    The RELAPSE Way
+                                </button>
+                                <button type="button" id="cmp-btn-industry" onclick="switchComparison('industry')" class="px-4 py-2 rounded-lg text-bone-300 hover:text-white font-display text-xs font-bold uppercase tracking-wider transition-all cursor-pointer">
+                                    Typical Industry Bags
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="comparison-panel" class="rounded-xl bg-charcoal-950 border border-forest-800 p-6 space-y-4">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-forest-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-bone-300">
+                        <span>Built for everyday hunters, hunting club members, and serious land managers.</span>
+                        <span class="font-display font-bold uppercase text-blaze-400 tracking-wider">No Ground Corncobs • No Rice Hulls</span>
+                    </div>
+                </div>
+
+                <!-- Right: Current Flavor Lineup Interactive Selector -->
+                <div class="lg:col-span-5 rounded-2xl bg-charcoal-900 border border-forest-700 p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
+                    <div class="space-y-5">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-blaze-400">Dextrose-Based Formula</span>
+                            <h3 class="font-display text-2xl font-bold uppercase text-bone-100 mt-1">Current Flavor Lineup</h3>
+                            <p class="text-xs sm:text-sm text-bone-300 mt-1">
+                                Select a flavor to view how it pairs with corn and compatible deer feeds.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" id="flav-btn-cherry" onclick="switchFlavor('cherry')" class="px-3.5 py-3 rounded-xl bg-blaze-500 text-white font-display text-sm font-bold uppercase tracking-wider text-center shadow transition-all cursor-pointer">
+                                Extreme Cherry
+                            </button>
+                            <button type="button" id="flav-btn-apple" onclick="switchFlavor('apple')" class="px-3.5 py-3 rounded-xl bg-charcoal-800 hover:bg-forest-800 text-bone-200 border border-forest-700 font-display text-sm font-bold uppercase tracking-wider text-center transition-all cursor-pointer">
+                                Red Delicious Apple
+                            </button>
+                        </div>
+
+                        <div id="flavor-detail-card" class="rounded-xl bg-charcoal-950 border border-forest-800 p-5 space-y-3">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-3.5 rounded-xl bg-forest-900/70 border border-forest-700 flex items-center justify-between gap-3">
+                        <span class="text-xs text-bone-200 font-medium">More exciting flavors on the horizon.</span>
+                        <button type="button" onclick="openOrderModal('Relapse Flavor Inquiry')" class="text-xs font-display font-bold uppercase tracking-wider text-blaze-400 hover:text-blaze-300 underline underline-offset-4 cursor-pointer shrink-0">
+                            Ask About Stock &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. STANDING UP FOR THE EVERYDAY HUNTER -->
+    <section id="everyday-hunter" class="py-20 sm:py-28 bg-charcoal-900 border-b border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blaze-500/15 border border-blaze-500/40 text-blaze-400 text-xs font-bold uppercase tracking-widest">
+                        Our Commitment
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-bone-100 leading-tight">
+                        Standing Up for the <span class="text-blaze-500">Everyday Hunter</span>
+                    </h2>
+                    <p class="text-base sm:text-lg text-bone-300 leading-relaxed">
+                        As the cost of hunting continues to rise—from land leases and equipment to feed and fuel—many hardworking Americans are finding themselves increasingly priced out of a tradition they grew up loving.
+                    </p>
+                    <p class="text-base text-bone-300 leading-relaxed">
+                        McGill Outdoors recognizes that challenge and wants to be part of the solution. RELAPSE was developed with the everyday hunter in mind—the working man or woman who puts in a full week, watches every dollar, and simply wants to enjoy a little time in the woods.
+                    </p>
+                    <blockquote class="border-l-4 border-blaze-500 pl-4 py-1 text-lg text-bone-100 font-medium italic">
+                        “For McGill Outdoors, it’s about more than selling a product. It’s about protecting a way of life and keeping a tradition within reach of the next generation.”
+                    </blockquote>
+                </div>
+
+                <!-- Right Column: 3 Values Cards -->
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="rounded-2xl bg-charcoal-800 border border-forest-800 p-6 hover:border-blaze-500/60 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-forest-900 border border-forest-700 flex items-center justify-center text-blaze-500 mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold uppercase text-bone-100 mb-2">No Deep Pockets Required</h3>
+                        <p class="text-sm text-bone-300 leading-relaxed">
+                            Enjoying the outdoors shouldn’t require deep pockets. Hunters deserve innovative, affordable products without sacrificing quality.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-charcoal-800 border border-forest-800 p-6 hover:border-blaze-500/60 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-forest-900 border border-forest-700 flex items-center justify-center text-blaze-500 mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold uppercase text-bone-100 mb-2">Next Generation Tradition</h3>
+                        <p class="text-sm text-bone-300 leading-relaxed">
+                            Keeping deer camp, land stewardship, and time in the woods accessible for families and young hunters coming up behind us.
+                        </p>
+                    </div>
+
+                    <div class="sm:col-span-2 rounded-2xl bg-gradient-to-r from-forest-900 to-charcoal-800 border border-forest-700 p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-blaze-400">Built for the Working American</span>
+                                <h3 class="font-display text-2xl font-bold uppercase text-bone-100 mt-1">
+                                    Complement Your Existing Program Without Unnecessary Expense
+                                </h3>
+                            </div>
+                            <button type="button" onclick="openOrderModal('Club / Everyday Hunter Order')" class="px-5 py-3 rounded-xl bg-blaze-500 hover:bg-blaze-600 text-white font-display text-sm font-bold uppercase tracking-wider shrink-0 cursor-pointer transition-colors">
+                                Get Pricing
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. THE BEGINNING OF SOMETHING BIGGER -->
+    <section id="the-future" class="py-20 sm:py-28 bg-gradient-to-b from-forest-950 via-charcoal-950 to-charcoal-900 border-b border-forest-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-blaze-500/15 border border-blaze-500/40 text-blaze-400 text-xs font-bold uppercase tracking-widest">
+                Looking Ahead
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-bone-100">
+                The Beginning of <span class="text-blaze-500">Something Bigger</span>
+            </h2>
+
+            <div class="space-y-5 text-base sm:text-lg text-bone-300 leading-relaxed max-w-3xl mx-auto">
+                <p>
+                    McGill Outdoors may be a relatively new name in the hunting industry, but its ambitions extend well beyond a single product. With additional flavors and innovative product concepts on the horizon, RELAPSE is building its identity around affordability, innovation, and a genuine understanding of the hunting community.
+                </p>
+                <p>
+                    As RELAPSE grows toward becoming a household name among deer hunters, its mission remains simple: deliver more value, challenge conventional thinking, and never forget the everyday hunter. When hunters look back at where RELAPSE began, they’ll find a Georgia farm, a passion for whitetails, and a determination to do things differently.
+                </p>
+            </div>
+
+            <!-- Signature Manifesto Card -->
+            <div class="rounded-2xl bg-charcoal-900 border border-blaze-500/50 p-8 sm:p-10 shadow-2xl max-w-3xl mx-auto space-y-4">
+                <p class="font-display text-2xl sm:text-3xl font-bold uppercase text-bone-100 tracking-wide">
+                    Sometimes, innovation isn’t about adding more.
+                    <span class="text-blaze-500 block mt-1">It’s about making less go further.</span>
+                </p>
+                <p class="text-sm sm:text-base text-bone-300 font-semibold uppercase tracking-widest pt-2">
+                    Built for the everyday hunter. Priced for the working American.
+                </p>
+                <div class="pt-4 border-t border-forest-800">
+                    <span class="inline-block px-5 py-2 rounded-full bg-blaze-500/20 border border-blaze-500 text-blaze-400 font-display text-lg font-bold uppercase tracking-widest">
+                        RELAPSE — One Hit Is All It Takes.
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <button type="button" onclick="openOrderModal('Individual / Club Order')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-blaze-500 hover:bg-blaze-600 text-white font-display text-base font-bold uppercase tracking-wider shadow-lg transition-all cursor-pointer">
+                    Order Relapse Now
+                </button>
+                <button type="button" onclick="openOrderModal('Retail Dealer Partnership')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-charcoal-800 hover:bg-forest-800 border border-forest-700 text-bone-100 font-display text-base font-bold uppercase tracking-wider transition-all cursor-pointer">
+                    Become a Dealer
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal-950 text-bone-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-forest-900">
+                <!-- Brand -->
+                <div class="space-y-3">
+                    <a href="#about-hero" class="inline-block group" aria-label="McGill Outdoors, LLC">
+                        <img
+                            src="https://jaymcgill-maker.github.io/mcgilloutdoors/mcgilloutdoors_logo.PNG"
+                            alt="McGill Outdoors, LLC - Est. 2026 Georgia - Born Outdoors. Built to Last."
+                            onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');"
+                            class="h-16 sm:h-20 w-auto object-contain rounded-lg transition-transform duration-200 group-hover:scale-[1.02]"
+                        />
+                        <span id="footer-logo-fallback" class="hidden font-display text-xl font-bold uppercase tracking-wider text-bone-100">
+                            McGill <span class="text-blaze-500">Outdoors, LLC</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-bone-400 leading-relaxed max-w-sm">
+                        West-Central Georgia whitetail heritage and home of RELAPSE Deer Attracting Feed Additive. Built for the everyday hunter.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display text-sm font-bold uppercase tracking-widest text-bone-100 mb-3">On This Page</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about-hero" class="hover:text-blaze-400 transition-colors">About McGill Outdoors</a></li>
+                        <li><a href="#born-in-georgia" class="hover:text-blaze-400 transition-colors">Born in the Georgia Woods</a></li>
+                        <li><a href="#small-shaker" class="hover:text-blaze-400 transition-colors">Small Shaker. Big Impact.</a></li>
+                        <li><a href="#everyday-hunter" class="hover:text-blaze-400 transition-colors">Standing Up for the Everyday Hunter</a></li>
+                        <li><a href="#the-future" class="hover:text-blaze-400 transition-colors">The Beginning of Something Bigger</a></li>
+                    </ul>
+                </div>
+
+                <!-- Location & Social -->
+                <div>
+                    <h4 class="font-display text-sm font-bold uppercase tracking-widest text-bone-100 mb-3">Connect With Us</h4>
+                    <p class="text-sm text-bone-300 mb-2">
+                        Based in Talbot County, Georgia
+                    </p>
+                    <p class="text-sm text-bone-300 mb-4">
+                        <a href="mailto:jmcgilld@yahoo.com" class="text-blaze-400 hover:text-blaze-500 font-semibold underline underline-offset-4 transition-colors">jmcgilld@yahoo.com</a>
+                    </p>
+                    <a href="https://www.facebook.com/share/1CXKtjNXrf/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-forest-900 hover:bg-forest-800 border border-forest-700 text-bone-100 text-sm font-semibold transition-colors">
+                        <svg class="w-4 h-4 text-blaze-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                        </svg>
+                        McGill Outdoors on Facebook
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-bone-400">
+                <p>&copy; <span id="current-year"></span> McGill Outdoors, LLC. All rights reserved. Hunt ethically and follow all Georgia DNR regulations.</p>
+                <p>Talbot County, GA • <a href="mailto:jmcgilld@yahoo.com" class="hover:text-blaze-400 transition-colors">jmcgilld@yahoo.com</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE ORDER / DEALER INQUIRY MODAL -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg rounded-2xl bg-charcoal-900 border border-forest-700 p-6 sm:p-8 shadow-2xl">
+            <button type="button" onclick="closeOrderModal()" aria-label="Close Modal" class="absolute top-4 right-4 p-2 rounded-lg bg-charcoal-800 text-bone-300 hover:text-white cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <span class="text-xs font-bold uppercase tracking-widest text-blaze-400">McGill Outdoors, LLC</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-bone-100 mt-1">
+                Order &amp; Bulk Inquiry
+            </h3>
+            <p class="text-sm text-bone-300 mt-1 mb-5">
+                Submit your request for <strong class="text-bone-100">RELAPSE Feed Additive</strong>. Inquiries route directly to <a href="mailto:jmcgilld@yahoo.com" class="text-blaze-400 hover:text-blaze-500 font-semibold underline underline-offset-2">jmcgilld@yahoo.com</a> for pricing, Talbot County pickup, or shipping details.
+            </p>
+
+            <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="ord-type" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1">Inquiry Type</label>
+                    <input id="ord-type" type="text" required class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ord-name" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1">Full Name *</label>
+                        <input id="ord-name" type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                    </div>
+                    <div>
+                        <label for="ord-phone" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1">Phone or Email *</label>
+                        <input id="ord-phone" type="text" required placeholder="(706) 555-0199" class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ord-qty" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1">Estimated Quantity</label>
+                        <select id="ord-qty" class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                            <option value="Small Shaker (Trial)">Small Shaker (Trial)</option>
+                            <option value="Multi-Shaker Pack (Club / Lease)">Multi-Shaker Pack (Club / Lease)</option>
+                            <option value="Bulk Case">Bulk Case</option>
+                            <option value="Retail Store Wholesale">Retail Store Wholesale</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="ord-location" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1">City / County</label>
+                        <input id="ord-location" type="text" placeholder="e.g., Talbotton / Columbus, GA" class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500">
+                    </div>
+                </div>
+                <div>
+                    <label for="ord-notes" class="block text-xs font-semibold uppercase tracking-wider text-bone-300 mb-1">Additional Notes</label>
+                    <textarea id="ord-notes" rows="2" placeholder="Preferred flavor (Extreme Cherry / Extreme Red Delicious Apple), pickup, or shipping details..." class="w-full px-3.5 py-2 rounded-lg bg-charcoal-950 border border-forest-700 text-bone-100 text-sm focus:outline-none focus:border-blaze-500"></textarea>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button type="submit" class="flex-1 py-3.5 rounded-xl bg-blaze-500 hover:bg-blaze-600 text-white font-display font-bold uppercase tracking-wider text-sm shadow-lg transition-all cursor-pointer">
+                        Email Inquiry to Justin McGill
+                    </button>
+                    <a href="https://www.facebook.com/share/1CXKtjNXrf/" target="_blank" rel="noopener noreferrer" class="py-3.5 px-5 rounded-xl bg-forest-800 hover:bg-forest-700 border border-forest-700 text-bone-100 font-display font-bold uppercase tracking-wider text-sm text-center transition-all">
+                        Message on Facebook
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST MESSAGE BANNER -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-md rounded-xl bg-forest-800 border border-blaze-500 px-5 py-4 shadow-2xl text-bone-100">
+        <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-blaze-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div class="flex-1">
+                <div class="flex items-center justify-between gap-2">
+                    <h4 id="toast-title" class="font-display text-sm font-bold uppercase tracking-wider text-white">Success</h4>
+                    <button type="button" onclick="hideToast()" aria-label="Dismiss notification" class="text-bone-300 hover:text-white text-xs cursor-pointer">&#10005;</button>
+                </div>
+                <p id="toast-message" class="text-xs text-bone-200 mt-0.5 leading-relaxed"></p>
+                <div id="toast-actions" class="hidden mt-3 pt-2.5 border-t border-forest-700 flex flex-wrap items-center gap-2">
+                    <a id="toast-mailto-link" href="mailto:jmcgilld@yahoo.com" class="px-3 py-1.5 rounded-lg bg-blaze-500 hover:bg-blaze-600 text-white text-xs font-bold uppercase tracking-wider transition-colors">
+                        Open Email App
+                    </a>
+                    <button type="button" onclick="copyLastEmailDetails()" id="copy-email-btn" class="px-3 py-1.5 rounded-lg bg-charcoal-900 hover:bg-charcoal-950 border border-forest-700 text-bone-100 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                        Copy Email Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application JavaScript -->
+    <script>
+        const RECIPIENT_EMAIL = 'jmcgilld@yahoo.com';
+        let lastFormattedEmailText = '';
+
+        // Set Current Copyright Year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            menuIconOpen.classList.toggle('hidden', isHidden);
+            menuIconClose.classList.toggle('hidden', !isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            });
+        });
+
+        // Interactive Approach Comparison
+        const comparisonData = {
+            relapse: {
+                badge: 'McGill Outdoors Approach',
+                title: 'Less Bulk, More Flavor & Greater Value',
+                points: [
+                    { label: 'Compact Shaker', desc: 'Carry a small shaker into the woods instead of hauling another heavy bag.' },
+                    { label: 'Pure Concentrate', desc: 'Concentrated, dextrose-based flavor formula—no ground corncobs, no rice hulls.' },
+                    { label: 'Enhances Existing Feed', desc: 'Applies directly to the corn and compatible deer feeds you already buy.' },
+                    { label: 'Everyday Hunter Pricing', desc: 'Complements your feeding program without adding unnecessary expense.' }
+                ]
+            },
+            industry: {
+                badge: 'Conventional Market',
+                title: 'Oversized Bags & Elaborate Packaging',
+                points: [
+                    { label: 'Heavy, Bulky Bags', desc: 'Forces hunters to pay for and haul extra weight into remote stand sites.' },
+                    { label: 'Filler-Heavy Mixes', desc: 'Often padded with ground corncobs, rice hulls, or low-value bulk carriers.' },
+                    { label: 'Redundant Spending', desc: 'Requires buying an entirely separate feed bag on top of your regular corn.' },
+                    { label: 'Rising Seasonal Costs', desc: 'Adds strain on working hunters already dealing with higher lease, fuel, and feed costs.' }
+                ]
+            }
+        };
+
+        function switchComparison(mode) {
+            const btnRelapse = document.getElementById('cmp-btn-relapse');
+            const btnIndustry = document.getElementById('cmp-btn-industry');
+
+            if (mode === 'relapse') {
+                btnRelapse.className = 'px-4 py-2 rounded-lg bg-blaze-500 text-white font-display text-xs font-bold uppercase tracking-wider transition-all cursor-pointer';
+                btnIndustry.className = 'px-4 py-2 rounded-lg text-bone-300 hover:text-white font-display text-xs font-bold uppercase tracking-wider transition-all cursor-pointer';
+            } else {
+                btnIndustry.className = 'px-4 py-2 rounded-lg bg-blaze-500 text-white font-display text-xs font-bold uppercase tracking-wider transition-all cursor-pointer';
+                btnRelapse.className = 'px-4 py-2 rounded-lg text-bone-300 hover:text-white font-display text-xs font-bold uppercase tracking-wider transition-all cursor-pointer';
+            }
+
+            const data = comparisonData[mode];
+            document.getElementById('comparison-panel').innerHTML = `
+                <div class="flex items-center justify-between gap-2 border-b border-forest-800 pb-3">
+                    <h4 class="font-display text-xl font-bold uppercase text-bone-100">${data.title}</h4>
+                    <span class="px-2.5 py-0.5 rounded bg-forest-800 text-blaze-400 text-[11px] font-bold uppercase tracking-wider">${data.badge}</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                    ${data.points.map(pt => `
+                        <div class="p-3.5 rounded-lg bg-charcoal-900 border border-forest-800">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blaze-400 block mb-1">${pt.label}</span>
+                            <p class="text-xs text-bone-300 leading-relaxed">${pt.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Interactive Flavor Lineup Selector
+        const flavorData = {
+            cherry: {
+                name: 'Extreme Cherry',
+                tag: 'Available Now',
+                summary: 'A bold, concentrated cherry aroma formulated on a dextrose base to coat shelled corn and compatible deer feeds.',
+                highlights: [
+                    'High-potency scent profile designed to make every ounce count',
+                    'Applies evenly from a compact, easy-to-carry shaker',
+                    'Tested on trail cameras at Mill Creek Farm in west-central Georgia'
+                ]
+            },
+            apple: {
+                name: 'Extreme Red Delicious Apple',
+                tag: 'Available Now',
+                summary: 'Crisp, sweet Red Delicious Apple concentrate engineered to turn everyday corn into a high-value attractant.',
+                highlights: [
+                    'Zero ground corncobs or rice hulls—just flavor-first concentration',
+                    'Pairs effortlessly with corn and other compatible deer feeds',
+                    'Built for simplicity, convenience, and everyday affordability'
+                ]
+            }
+        };
+
+        function switchFlavor(flavor) {
+            const btnCherry = document.getElementById('flav-btn-cherry');
+            const btnApple = document.getElementById('flav-btn-apple');
+
+            if (flavor === 'cherry') {
+                btnCherry.className = 'px-3.5 py-3 rounded-xl bg-blaze-500 text-white font-display text-sm font-bold uppercase tracking-wider text-center shadow transition-all cursor-pointer';
+                btnApple.className = 'px-3.5 py-3 rounded-xl bg-charcoal-800 hover:bg-forest-800 text-bone-200 border border-forest-700 font-display text-sm font-bold uppercase tracking-wider text-center transition-all cursor-pointer';
+            } else {
+                btnApple.className = 'px-3.5 py-3 rounded-xl bg-blaze-500 text-white font-display text-sm font-bold uppercase tracking-wider text-center shadow transition-all cursor-pointer';
+                btnCherry.className = 'px-3.5 py-3 rounded-xl bg-charcoal-800 hover:bg-forest-800 text-bone-200 border border-forest-700 font-display text-sm font-bold uppercase tracking-wider text-center transition-all cursor-pointer';
+            }
+
+            const data = flavorData[flavor];
+            document.getElementById('flavor-detail-card').innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-display text-xl font-bold uppercase text-bone-100">${data.name}</h4>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blaze-500/20 border border-blaze-500/40 text-blaze-400 text-[11px] font-bold uppercase">${data.tag}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-bone-300 leading-relaxed">${data.summary}</p>
+                <ul class="space-y-2 pt-1">
+                    ${data.highlights.map(item => `
+                        <li class="flex items-start gap-2 text-xs text-bone-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blaze-500 mt-1.5 shrink-0"></span>
+                            <span>${item}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+        }
+
+        // Order & Bulk Inquiry Modal Logic
+        const orderModal = document.getElementById('order-modal');
+
+        function openOrderModal(inquirySubject) {
+            document.getElementById('ord-type').value = inquirySubject || 'Relapse Feed Additive';
+            orderModal.classList.remove('hidden');
+            orderModal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.add('hidden');
+            orderModal.classList.remove('flex');
+        }
+
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) closeOrderModal();
+        });
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            const inquiryType = document.getElementById('ord-type').value.trim();
+            const name = document.getElementById('ord-name').value.trim();
+            const contact = document.getElementById('ord-phone').value.trim();
+            const qty = document.getElementById('ord-qty').value;
+            const location = document.getElementById('ord-location').value.trim() || 'Not specified';
+            const notes = document.getElementById('ord-notes').value.trim() || 'None';
+
+            const subject = `McGill Outdoors Inquiry: ${inquiryType} (${name})`;
+            const bodyLines = [
+                'New Order / Bulk Inquiry - McGill Outdoors, LLC',
+                '==============================================',
+                `Inquiry Type: ${inquiryType}`,
+                `Full Name: ${name}`,
+                `Phone or Email: ${contact}`,
+                `Estimated Quantity: ${qty}`,
+                `City / County: ${location}`,
+                '',
+                'Additional Notes:',
+                notes,
+                '',
+                `Sent via McGill Outdoors About Page (${new Date().toLocaleDateString()})`
+            ];
+            const bodyText = bodyLines.join('\n');
+            const mailtoHref = buildMailtoLink(subject, bodyText);
+
+            closeOrderModal();
+            e.target.reset();
+            triggerEmailDispatch(
+                mailtoHref,
+                subject,
+                bodyText,
+                'Inquiry Prepared for Justin McGill',
+                `Opening an email to ${RECIPIENT_EMAIL} for your ${qty} request. You can also copy the full inquiry details below.`
+            );
+        }
+
+        function buildMailtoLink(subject, body) {
+            return `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        function triggerEmailDispatch(mailtoHref, subject, bodyText, toastTitle, toastMessage) {
+            lastFormattedEmailText = `To: ${RECIPIENT_EMAIL}\nSubject: ${subject}\n\n${bodyText}`;
+            showToast(toastTitle, toastMessage, mailtoHref);
+            try {
+                window.location.href = mailtoHref;
+            } catch (err) {
+                console.error('Mailto navigation blocked or unavailable:', err);
+            }
+        }
+
+        function copyLastEmailDetails() {
+            if (!lastFormattedEmailText) return;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = lastFormattedEmailText;
+            tempTextarea.setAttribute('readonly', '');
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.left = '-9999px';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+
+            let copied = false;
+            try {
+                copied = document.execCommand('copy');
+            } catch (err) {
+                copied = false;
+            }
+            document.body.removeChild(tempTextarea);
+
+            const copyBtn = document.getElementById('copy-email-btn');
+            if (copied && copyBtn) {
+                const originalLabel = copyBtn.textContent;
+                copyBtn.textContent = 'Copied to Clipboard!';
+                setTimeout(() => {
+                    copyBtn.textContent = originalLabel;
+                }, 2500);
+            }
+        }
+
+        let toastTimeout;
+        function showToast(title, message, mailtoHref = null) {
+            const banner = document.getElementById('toast-banner');
+            const actionsEl = document.getElementById('toast-actions');
+            const mailtoLinkEl = document.getElementById('toast-mailto-link');
+
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            if (mailtoHref) {
+                mailtoLinkEl.href = mailtoHref;
+                actionsEl.classList.remove('hidden');
+            } else {
+                actionsEl.classList.add('hidden');
+            }
+
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 12000);
+        }
+
+        function hideToast() {
+            clearTimeout(toastTimeout);
+            document.getElementById('toast-banner').classList.add('hidden');
+        }
+
+        // Initialize Interactive Sections
+        switchComparison('relapse');
+        switchFlavor('cherry');
+    </script>
+</body>
+</html>
